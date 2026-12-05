@@ -80,24 +80,30 @@ communicate them).
 List findings by checkpoint. Each finding:
 
 ```text
-**[CHECKPOINT]** — [severity]
-Finding: [concise description]
-Impact: [why this matters]
-Fix: [what to change]
+### [ID] **[CHECKPOINT]** — [severity]
+🔎 Finding: [concise description]
+
+💥 Impact: [why this matters]
+
+🛠️ Fix: [what to change]
 ```
 
 Example:
 
 ```text
-**Correctness** — critical
-Finding: Plan says "deploy to production on Friday" but user specified Tuesday
-Impact: Timing is wrong; deployment window misses SLA
-Fix: Correct deployment date to Tuesday 8am UTC
+### F001 **Correctness** — critical
+🔎 Finding: Plan says "deploy to production on Friday" but user specified Tuesday
 
-**Completeness** — major
-Finding: Plan doesn't cover rollback strategy
-Impact: If deployment fails mid-week, no recovery path documented
-Fix: Add "Rollback" section with steps and failure conditions
+💥 Impact: Timing is wrong; deployment window misses SLA
+
+🛠️ Fix: Correct deployment date to Tuesday 8am UTC
+
+### F002 **Completeness** — major
+🔎 Finding: Plan doesn't cover rollback strategy
+
+💥 Impact: If deployment fails mid-week, no recovery path documented
+
+🛠️ Fix: Add "Rollback" section with steps and failure conditions
 ```
 
 ## Workflow
@@ -115,6 +121,7 @@ Fix: Add "Rollback" section with steps and failure conditions
    - If critical or major findings exist: **FAIL** and list them with fixes
 6. **Return structured report** — Artifact is unsafe to release if verdict is
    FAIL; agent must revise and request re-review
+7. **Add a table of contents** with reference links to each finding
 
 ## Integration
 
