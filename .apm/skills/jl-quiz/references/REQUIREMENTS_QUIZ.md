@@ -69,6 +69,34 @@ Azure DevOps `AB#nnn`, or a Markdown link) — never a floating reference
 
 If there is no map in play, this step is skipped.
 
+## Assign an owner to every requirement and question
+
+Before the quiz is complete, route every confirmed requirement and every
+unresolved question or requirement to a ticket that owns its next outcome.
+Record the item ID, disposition, provider-native ticket link, and owner detail
+in a Requirement Ownership table in the quiz.
+
+- If the user has fully answered a requirement and it is understood well enough
+  to implement, link it to the relevant acceptance criterion on an
+  Implementation ticket. The Implementation ticket is usually a sub-issue of
+  the inciting issue or the relevant implementation ticket.
+- If the requirement is not understood or a question remains unanswered,
+  create a linked investigation owner. Use a Research, Prototype, or further
+  Requirements Quiz ticket under the Map as appropriate. If the uncertainty is
+  broad enough to need its own destination and frontier, create a new Map.
+- Keep unresolved questions in Map Fog of War as required by AC004, but a fog
+  entry alone is not an owner ticket. Link the fog item to both the source quiz
+  and the investigation ticket.
+- Do not mark the quiz `Done` while any requirement or question lacks an owner.
+  A proposed ticket without a created, linked ticket is not an owner.
+
+Example:
+
+| Item   | Disposition    | Owner ticket                                                         | Owner detail                                                                               |
+| :----- | :------------- | :------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| REQ001 | Implementation | [Implementation: Add profile export](https://example.com/issues/123) | AC003                                                                                      |
+| Q1     | Investigation  | [Research: Compare export formats](https://example.com/issues/124)   | Determine supported formats; [Map fog item](https://example.com/issues/100#issuecomment-1) |
+
 ## Shared acceptance criteria format (AC026, AC027, AC028, AC029)
 
 Both Quiz workflows produce acceptance criteria in the shared format:
@@ -95,10 +123,19 @@ Checklist:
   - Does the link specify the relevant acceptance criteria on the
     implementation ticket?
 
+- Does every confirmed requirement and unresolved question have a linked
+  owner ticket and an owner detail (the implementation AC or investigation
+  outcome)?
+
+- For unresolved items, does the Map fog link point to the investigation
+  owner as well as the source quiz? A fog entry alone is not ownership.
+
+- If any item has no created owner ticket, has the quiz stayed open?
+
 - If a question could not be fully resolved or a requirement could not be
   fully explored...
-  - Have the reasons for that been captured and recorded?
-  - Have future quiz, research or prototype tickets been created on the map?
+  - Has its investigation ticket been created and linked as owner?
+  - Is the reason and investigation outcome captured in that ticket?
 
 - Are all the requirements consise, well-formatted and human readable?
 

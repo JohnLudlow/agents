@@ -137,10 +137,13 @@ Resolving one ticket on an existing map.
    because some decisions resolve with no child ticket at all; it never gets
    restated a second time as a summary or a status table.
 10. Create any newly-surfaced tickets and graduate any fog the resolution
-   burned off. Log any newly-surfaced uncertainty to the map's fog in the
-   same pass, before the pass ends. If the resolution reveals scope the
-   destination doesn't cover, close it into Out-of-scope instead of
-   recording it as a decision.
+   burned off. For each confirmed requirement, link the owning Implementation
+   ticket and specific AC. For each unresolved question or requirement, create
+   and link the ticket that owns further investigation. A map-fog entry alone
+   is not an owner. Log newly-surfaced uncertainty to map fog and link it to
+   its investigation owner in the same pass, before the pass ends. If the
+   resolution reveals scope the destination doesn't cover, close it into
+   Out-of-scope instead of recording it as a decision.
 
 **Completion criterion:** the ticket is closed, the Decisions-so-far list
 carries its one new line, every new uncertainty the pass surfaced is
