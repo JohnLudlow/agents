@@ -82,3 +82,26 @@ records captured requirements with `REQ001`-style sequential IDs (AC003).
 Restate the objective plus every captured requirement and every
 acknowledged open question and stop for the user's confirmation — the
 shared-understanding rule of `jl-quiz/SKILL.md`.
+
+Checklist:
+
+- Has the user confirmed understanding? Has that been recorded?
+
+- Have all questions been addressed? Has the resolution been recorded?
+
+- Have all discovered requirements been captured as acceptance criteria
+  on an implementation ticket?
+  - Does the requirement have a link to the implementation ticket?
+  - Does the link specify the relevant acceptance criteria on the
+    implementation ticket?
+
+- If a question could not be fully resolved or a requirement could not be
+  fully explored...
+  - Have the reasons for that been captured and recorded?
+  - Have future quiz, research or prototype tickets been created on the map?
+
+- Are all the requirements consise, well-formatted and human readable?
+
+- Is the map up to date? Is it well-ordered?
+  - Consider the map body content
+  - Consider the issue management provider ticket ordering and relationships
