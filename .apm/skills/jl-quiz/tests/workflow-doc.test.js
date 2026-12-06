@@ -10,6 +10,7 @@ const test = require("node:test");
 const skillDir = resolve(__dirname, "..");
 const requirements = readFileSync(resolve(skillDir, "references/REQUIREMENTS_QUIZ.md"), "utf8");
 const understanding = readFileSync(resolve(skillDir, "references/UNDERSTANDING_QUIZ.md"), "utf8");
+const requirementsTemplate = readFileSync(resolve(skillDir, "../jl-ticket-templates/assets/quiz-requirements-ticket-template.md"), "utf8");
 
 const flat = (text) => text.replace(/\s+/g, " ");
 
@@ -70,4 +71,20 @@ test("AC029: both Quiz workflows use the unique sequential AC001: ID form", () =
   for (const [name, doc] of [["Requirements", requirements], ["Understanding", understanding]]) {
     assert.match(doc, /AC001:/u, `${name} must use the AC001: ID form (AC029)`);
   }
+});
+
+test("Requirements Quiz links confirmed requirements to Implementation AC owners", () => {
+  assert.match(requirements, /link it to the relevant acceptance criterion on an\s+Implementation ticket/u);
+  assert.match(requirementsTemplate, /AC004: Each confirmed, understood requirement links to an Implementation ticket and its specific acceptance criterion/u);
+});
+
+test("Requirements Quiz links unresolved items to investigation owners, not fog alone", () => {
+  assert.match(requirements, /create a linked investigation owner/u);
+  assert.match(requirements, /a fog\s+entry alone is not an owner ticket/u);
+  assert.match(requirementsTemplate, /AC005: Each unresolved question or requirement links to a created investigation owner ticket/u);
+});
+
+test("Requirements Quiz cannot complete with an unowned requirement or question", () => {
+  assert.match(requirements, /Do not mark the quiz `Done` while any requirement or question lacks an owner/u);
+  assert.match(requirementsTemplate, /AC006: No requirement or question remains without an owner when the quiz is marked Done/u);
 });
