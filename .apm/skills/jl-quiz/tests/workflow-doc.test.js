@@ -11,6 +11,7 @@ const skillDir = resolve(__dirname, "..");
 const requirements = readFileSync(resolve(skillDir, "references/REQUIREMENTS_QUIZ.md"), "utf8");
 const understanding = readFileSync(resolve(skillDir, "references/UNDERSTANDING_QUIZ.md"), "utf8");
 const requirementsTemplate = readFileSync(resolve(skillDir, "../jl-ticket-templates/assets/quiz-requirements-ticket-template.md"), "utf8");
+const reconLifecycle = readFileSync(resolve(skillDir, "../jl-recon/references/LIFECYCLE.md"), "utf8");
 
 const flat = (text) => text.replace(/\s+/g, " ");
 
@@ -82,6 +83,7 @@ test("Requirements Quiz links unresolved items to investigation owners, not fog 
   assert.match(requirements, /create a linked investigation owner/u);
   assert.match(requirements, /a fog\s+entry alone is not an owner ticket/u);
   assert.match(requirementsTemplate, /AC005: Each unresolved question or requirement links to a created investigation owner ticket/u);
+  assert.match(reconLifecycle, /A map-fog entry alone\s+is not an owner/u);
 });
 
 test("Requirements Quiz cannot complete with an unowned requirement or question", () => {
