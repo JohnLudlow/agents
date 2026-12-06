@@ -63,3 +63,17 @@
 >
 > Agent: Understood. Internal maintainer documentation for the auth module.
 > Confirm before I proceed?
+
+## Requirement
+
+> - REQ0001: The widgets are widgetised automatically when certain widgetising
+>   conditions are met. A partial definition of the conditions can be
+>   found in the relevant [design docs](link) and in the relevant
+>   [exploration ticket](link).
+>   - Design exploration quiz: #link
+>   - Prototype: #link
+>   - Research: #link
+>   - Implementation: #link
+
+Note that formatting might depend on provider-specific rendering such as how links
+are rendered, and how newlines are handled.
